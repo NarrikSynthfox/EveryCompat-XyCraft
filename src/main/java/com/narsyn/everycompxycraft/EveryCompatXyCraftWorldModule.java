@@ -16,6 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 import org.violetmoon.quark.content.world.block.MyaliteColorLogic;
@@ -196,7 +197,7 @@ public class EveryCompatXyCraftWorldModule extends StoneZoneModule {
                 .build();
         immortal_blue = StoneZoneEntrySet.of(StoneType.class,"blue","immortal",
                         getModBlock("immortal_stone_blue"), () -> VanillaStoneTypes.STONE,
-                        stoneType -> new ImmortalStone(XyCraftColors.Blue, Utils.copyPropertySafe(stoneType.stone))
+                        stoneType -> new ImmortalStone(XyCraftColors.Blue, Utils.copyPropertySafe(stoneType.stone).strength(Blocks.OBSIDIAN.defaultDestroyTime() / 3.0F, 9001.0F))
                 )
                 .setRenderType(RenderLayer.CUTOUT)
                 .addTexture(modRes("block/connected/immortal_stone"))
@@ -207,7 +208,7 @@ public class EveryCompatXyCraftWorldModule extends StoneZoneModule {
                 .build();
         immortal_green = StoneZoneEntrySet.of(StoneType.class,"green","immortal",
                         getModBlock("immortal_stone_green"), () -> VanillaStoneTypes.STONE,
-                        stoneType -> new ImmortalStone(XyCraftColors.Green, Utils.copyPropertySafe(stoneType.stone))
+                        stoneType -> new ImmortalStone(XyCraftColors.Green, Utils.copyPropertySafe(stoneType.stone).strength(Blocks.OBSIDIAN.defaultDestroyTime() / 3.0F, 9001.0F))
                 )
                 .setRenderType(RenderLayer.CUTOUT)
                 .addTag(modRes("colored_clouds"), Registries.BLOCK)
@@ -216,7 +217,7 @@ public class EveryCompatXyCraftWorldModule extends StoneZoneModule {
                 .build();
         immortal_red = StoneZoneEntrySet.of(StoneType.class,"red","immortal",
                         getModBlock("immortal_stone_red"), () -> VanillaStoneTypes.STONE,
-                        stoneType -> new ImmortalStone(XyCraftColors.Red, Utils.copyPropertySafe(stoneType.stone))
+                        stoneType -> new ImmortalStone(XyCraftColors.Red, Utils.copyPropertySafe(stoneType.stone).strength(Blocks.OBSIDIAN.defaultDestroyTime() / 3.0F, 9001.0F))
                 )
                 .setRenderType(RenderLayer.CUTOUT)
                 .addTag(modRes("colored_clouds"), Registries.BLOCK)
@@ -226,7 +227,7 @@ public class EveryCompatXyCraftWorldModule extends StoneZoneModule {
         immortal_dark = StoneZoneEntrySet.of(StoneType.class,
                         "dark","immortal",
                         getModBlock("immortal_stone_dark"), () -> VanillaStoneTypes.STONE,
-                        stoneType -> new ImmortalStone(XyCraftColors.Dark, Utils.copyPropertySafe(stoneType.stone))
+                        stoneType -> new ImmortalStone(XyCraftColors.Dark, Utils.copyPropertySafe(stoneType.stone).strength(Blocks.OBSIDIAN.defaultDestroyTime() / 3.0F, 9001.0F))
                 )
                 .setRenderType(RenderLayer.CUTOUT)
                 .addTag(modRes("colored_clouds"), Registries.BLOCK)
@@ -237,7 +238,7 @@ public class EveryCompatXyCraftWorldModule extends StoneZoneModule {
                         "light","immortal",
                         getModBlock("immortal_stone_light"),
                         () -> VanillaStoneTypes.STONE,
-                        stoneType -> new ImmortalStone(XyCraftColors.Light, Utils.copyPropertySafe(stoneType.stone))
+                        stoneType -> new ImmortalStone(XyCraftColors.Light, Utils.copyPropertySafe(stoneType.stone).strength(Blocks.OBSIDIAN.defaultDestroyTime() / 3.0F, 9001.0F))
                 )
                 .setRenderType(RenderLayer.CUTOUT)
                 .addTag(modRes("colored_clouds"), Registries.BLOCK)
