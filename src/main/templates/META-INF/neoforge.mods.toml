@@ -104,7 +104,7 @@ side="BOTH"
 
 [[dependencies.${mod_id}]]
 modId="xycraft_override"
-type="required"
+type="optional"
 versionRange="[0,)"
 ordering="AFTER"
 side="BOTH"
