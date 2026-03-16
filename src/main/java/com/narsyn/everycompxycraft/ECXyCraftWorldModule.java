@@ -322,7 +322,7 @@ public class ECXyCraftWorldModule extends StoneZoneModule {
         String blockName = blockId.toString();
         blockName=blockName.substring(blockName.lastIndexOf("/")+1);
         ECXyCraft.LOGGER.info("{} type is {}",blockName, blockType.toString());
-        if(blockType.getId().toString().endsWith("kivi")) return true;
+        if(blockType.toString().endsWith("kivi")) return true;
         else if((blockName.startsWith("immortal_") && colorEndings.stream().anyMatch(blockName::endsWith)) || allowVanillaTypes.stream().anyMatch(blockName::endsWith)){
             return false;
         }else{
