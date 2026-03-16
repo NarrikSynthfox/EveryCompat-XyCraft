@@ -3,6 +3,7 @@ package com.narsyn.everycompxycraft;
 import net.mehvahdjukaar.every_compat.api.RenderLayer;
 import net.mehvahdjukaar.every_compat.api.SimpleEntrySet;
 import net.mehvahdjukaar.moonlight.api.resources.pack.ResourceGenTask;
+import net.mehvahdjukaar.moonlight.api.set.BlockType;
 import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.mehvahdjukaar.stone_zone.api.StoneZoneEntrySet;
 import net.mehvahdjukaar.stone_zone.api.StoneZoneModule;
@@ -10,6 +11,7 @@ import net.mehvahdjukaar.stone_zone.api.set.stone.StoneType;
 import net.mehvahdjukaar.stone_zone.api.set.stone.StoneTypeRegistry;
 import net.mehvahdjukaar.stone_zone.api.set.stone.VanillaStoneTypes;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
@@ -22,6 +24,7 @@ import tv.soaryn.xycraft.core.content.blocks.IColoredBlock;
 import tv.soaryn.xycraft.core.content.blocks.ImmortalStoneBlock;
 import tv.soaryn.xycraft.core.content.blocks.PillarColoredBlock;
 
+import java.util.List;
 import java.util.function.Consumer;
 
 public class ECXyCraftWorldModule extends StoneZoneModule {
@@ -48,6 +51,13 @@ public class ECXyCraftWorldModule extends StoneZoneModule {
     public final SimpleEntrySet<StoneType, Block> immortal_dark;
     public final SimpleEntrySet<StoneType, Block> immortal_light;
     public final SimpleEntrySet<StoneType, Block> rajan;
+
+    private final List<String> allowVanillaTypes = List.of("_tiles",
+            "_tiles_cloud_blue","_tiles_cloud_green","tiles_cloud_red","tiles_cloud_dark", "_tiles_cloud_light",
+            "_pillar_blue","_pilar_green","_pillar_red","_pillar_dark","_pillar_light",
+            "_trim_blue","_trim_green","_trim_red","_trim_dark","_trim_light",
+            "_rajan");
+    private final List<String> colorEndings=List.of("_blue","_green","_red","_dark","_light");
     public ECXyCraftWorldModule(String modId) {
         super(modId, "xcw");
         tiles = StoneZoneEntrySet.of(StoneType.class,"tiles",
@@ -305,6 +315,18 @@ public class ECXyCraftWorldModule extends StoneZoneModule {
     private static class ImmortalStone extends ImmortalStoneBlock{
         protected ImmortalStone(XyCraftColors color, Properties props) {
             super(color, props.strength(Blocks.OBSIDIAN.defaultDestroyTime() / 3.0F, 9001.0F));
+        }
+    }
+    @Override
+    public boolean isEntryAlreadyRegistered(String entrySetId, ResourceLocation blockId, BlockType blockType, Registry<?> registry) {
+        String blockName = blockId.toString();
+        blockName=blockName.substring(blockName.lastIndexOf("/")+1);
+        ECXyCraft.LOGGER.info("{} type is {}",blockName, blockType.toString());
+        if(blockType.getId().toString().endsWith("kivi")) return true;
+        else if((blockName.startsWith("immortal_") && colorEndings.stream().anyMatch(blockName::endsWith)) || allowVanillaTypes.stream().anyMatch(blockName::endsWith)){
+            return false;
+        }else{
+            return super.isEntryAlreadyRegistered(entrySetId,blockId,blockType,registry);
         }
     }
 }
